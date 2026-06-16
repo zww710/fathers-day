@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>父亲节快乐</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    overflow-x: hidden;
+    color: #fff;
+  }
+
+  /* Stars background */
+  .stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .star {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 3s infinite alternate;
+  }
+  @keyframes twinkle {
+    0% { opacity: 0.2; }
+    100% { opacity: 1; }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 30px 20px;
+    text-align: center;
+  }
+
+  /* Tie icon */
+  .tie-icon {
+    font-size: 60px;
+    margin-bottom: 10px;
+    animation: swing 2s ease-in-out infinite;
+    display: inline-block;
+  }
+  @keyframes swing {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+
+  .title {
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    margin-bottom: 8px;
+    background: linear-gradient(90deg, #f7d774, #f0a35e, #f7d774);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite;
+  }
+  @keyframes shimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .subtitle {
+    font-size: 16px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 8px;
+    margin-bottom: 40px;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 35px 30px;
+    max-width: 340px;
+    width: 100%;
+    animation: fadeInUp 1s ease-out;
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card p {
+    font-size: 16px;
+    line-height: 2;
+    color: rgba(255,255,255,0.88);
+    margin-bottom: 12px;
+  }
+  .card .highlight {
+    color: #f7d774;
+    font-weight: 700;
+    font-size: 18px;
+  }
+
+  .btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 40px;
+    background: linear-gradient(135deg, #f7d774, #f0a35e);
+    color: #1a1a2e;
+    font-size: 18px;
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+    letter-spacing: 2px;
+  }
+  .btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 30px rgba(247,215,116,0.3);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Floating hearts */
+  .floating-hearts {
+    position: fixed;
+    bottom: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .heart {
+    position: absolute;
+    bottom: -30px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.6;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Music toggle button */
+  .music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    transition: transform 0.3s, background 0.3s;
+    font-size: 20px;
+    user-select: none;
+  }
+  .music-btn:hover {
+    transform: scale(1.1);
+    background: rgba(255,255,255,0.2);
+  }
+  .music-btn.playing {
+    animation: musicPulse 1.5s ease-in-out infinite;
+  }
+  @keyframes musicPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(247,215,116,0.4); }
+    50% { box-shadow: 0 0 0 10px rgba(247,215,116,0); }
+  }
+
+  .footer {
+    margin-top: 40px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 1px;
+  }
+
+  /* Confetti */
+  .confetti-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 10;
+    display: none;
+  }
+  .confetti-container.active { display: block; }
+  .confetti-piece {
+    position: absolute;
+    top: -20px;
+    width: 10px; height: 10px;
+    animation: confettiFall 3s linear forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- Floating hearts -->
+<div class="floating-hearts" id="hearts"></div>
+
+<!-- Confetti -->
+<div class="confetti-container" id="confetti"></div>
+
+<div class="container">
+  <div class="tie-icon">👔</div>
+  <div class="title">父亲节快乐</div>
+  <div class="subtitle">FATHER'S DAY</div>
+  <div class="card">
+    <p>爸爸，您是我心中最伟大的英雄</p>
+    <p>您的肩膀，扛起了整个家</p>
+    <p>您的双手，为我遮风挡雨</p>
+    <p>您的沉默，藏着最深的爱</p>
+    <br>
+    <p class="highlight">愿时光慢些走，让您少一些白发</p>
+    <p class="highlight">愿岁月温柔以待，祝您健康平安</p>
+    <br>
+    <p>谢谢您，爸爸</p>
+    <p>我爱您 ❤️</p>
+  </div>
+
+  <button class="btn" id="celebrateBtn">🎉 点击庆祝</button>
+
+  <div class="footer">致全世界最好的爸爸</div>
+</div>
+
+<!-- Music toggle -->
+<div class="music-btn" id="musicBtn" title="背景音乐">🎵</div>
+
+<!-- Background music: 筷子兄弟《父亲》 -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="father.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Generate stars
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 80; i++) {
+  const star = document.createElement('div');
+  star.className = 'star';
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  star.style.animationDelay = Math.random() * 3 + 's';
+  star.style.width = star.style.height = (Math.random() * 2 + 1) + 'px';
+  starsEl.appendChild(star);
+}
+
+// Generate floating hearts
+const heartsEl = document.getElementById('hearts');
+const heartEmojis = ['❤️', '🧡', '💛', '💚', '💙', '💜'];
+for (let i = 0; i < 12; i++) {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+  heart.style.left = Math.random() * 100 + '%';
+  heart.style.animationDelay = Math.random() * 6 + 's';
+  heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+  heart.style.fontSize = (16 + Math.random() * 12) + 'px';
+  heartsEl.appendChild(heart);
+}
+
+// Confetti celebration
+document.getElementById('celebrateBtn').addEventListener('click', function() {
+  const container = document.getElementById('confetti');
+  container.classList.add('active');
+  container.innerHTML = '';
+
+  const colors = ['#f7d774','#f0a35e','#ff6b6b','#4ecdc4','#45b7d1','#96ceb4','#ffeaa7','#dfe6e9'];
+
+  for (let i = 0; i < 60; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = Math.random() * 1.5 + 's';
+    piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    piece.style.width = (6 + Math.random() * 8) + 'px';
+    piece.style.height = (6 + Math.random() * 8) + 'px';
+    container.appendChild(piece);
+  }
+
+  setTimeout(() => {
+    container.classList.remove('active');
+  }, 4000);
+});
+
+// Music player
+const bgMusic = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+let isPlaying = false;
+
+// Try autoplay on first user interaction (click anywhere)
+function tryAutoPlay() {
+  bgMusic.play().then(() => {
+    isPlaying = true;
+    musicBtn.textContent = '🎶';
+    musicBtn.classList.add('playing');
+    document.removeEventListener('click', tryAutoPlay);
+    document.removeEventListener('touchstart', tryAutoPlay);
+  }).catch(() => {
+    // Autoplay blocked, user can manually tap
+  });
+}
+document.addEventListener('click', tryAutoPlay);
+document.addEventListener('touchstart', tryAutoPlay);
+
+// Toggle play/pause
+musicBtn.addEventListener('click', function(e) {
+  e.stopPropagation();
+  if (isPlaying) {
+    bgMusic.pause();
+    isPlaying = false;
+    musicBtn.textContent = '🎵';
+    musicBtn.classList.remove('playing');
+  } else {
+    bgMusic.play().then(() => {
+      isPlaying = true;
+      musicBtn.textContent = '🎶';
+      musicBtn.classList.add('playing');
+    });
+  }
+});
+</script>
+</body>
+</html>
